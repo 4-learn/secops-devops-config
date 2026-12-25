@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: kev-api
-          image: ghcr.io/4-learn/kev-api:sha-8f8e6d8
+          image: ghcr.io/4-learn/kev-api:sha-4cc7cb0
           ports: [{containerPort: 8000}]
           readinessProbe:
             httpGet: {path: /health, port: 8000}
