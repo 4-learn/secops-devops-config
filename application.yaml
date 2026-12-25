@@ -1,0 +1,17 @@
+# ArgoCD Application：盯著這個 repo 的 kev-api/ 資料夾，自動同步到叢集
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kev-api
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/4-learn/secops-devops-config.git
+    targetRevision: main
+    path: kev-api
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
